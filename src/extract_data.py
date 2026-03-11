@@ -4,7 +4,7 @@ from pathlib import Path
 import logging
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
-api_key = '6ed359425675dc4cb869b5a7a6d4afa9'
+api_key = '25a1161acfbbfb4d3c582e9506c9d5df'
 url = f'https://api.openweathermap.org/data/2.5/weather?q=London&unit=metric&appid={api_key}'
 
 def extract_weather_data(url:str) -> list:
@@ -27,5 +27,3 @@ def extract_weather_data(url:str) -> list:
         json.dump(data, file, indent=4)
 
     return data
-
-extract_weather_data(url)
