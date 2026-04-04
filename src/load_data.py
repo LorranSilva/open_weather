@@ -14,13 +14,14 @@ load_dotenv(env_path)
 username = os.getenv('USERNAME_DB')
 password = os.getenv('PASSWORD')
 database = os.getenv('DATABASE')
-#host = 'host.docker.internal'
-host = 'localhost'
+host = 'host.docker.internal'
+# host = 'localhost'
+port = '5439'
 
 def get_engine():
-    logging.info(f"→ Conectando em {host}:5439/{database}")
+    logging.info(f"→ Conectando em {host}:{port}/{database}")
     return create_engine(
-        f"postgresql+psycopg2://{username}:{quote_plus(password)}@{host}:5439/{database}"
+        f"postgresql+psycopg2://{username}:{quote_plus(password)}@{host}:{port}/{database}", client_encoding='utf8'
     )
     
 engine = get_engine()
