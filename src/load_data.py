@@ -1,4 +1,4 @@
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine
 from urllib.parse import quote_plus
 import os
 from pathlib import Path
@@ -11,16 +11,16 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 env_path = Path(__file__).resolve().parent.parent / 'config' / '.env'
 load_dotenv(env_path)
 
-user = os.getenv('user')
-password = os.getenv('password')
-database = os.getenv('database')
+username = os.getenv('USERNAME_DB')
+password = os.getenv('PASSWORD')
+database = os.getenv('DATABASE')
 #host = 'host.docker.internal'
 host = 'localhost'
 
 def get_engine():
-    logging.info(f"→ Conectando em {host}:5432/{database}")
+    logging.info(f"→ Conectando em {host}:5439/{database}")
     return create_engine(
-        f"postgresql+psycopg2://{user}:{quote_plus(password)}@{host}:5432/{database}"
+        f"postgresql+psycopg2://{username}:{quote_plus(password)}@{host}:5439/{database}"
     )
     
 engine = get_engine()

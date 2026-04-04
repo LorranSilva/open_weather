@@ -1,29 +1,29 @@
-import requests
+import requests 
 import json
 from pathlib import Path
-import logging
 
+import logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
-api_key = '25a1161acfbbfb4d3c582e9506c9d5df'
-url = f'https://api.openweathermap.org/data/2.5/weather?q=London&unit=metric&appid={api_key}'
+
 
 def extract_weather_data(url:str) -> list:
-    respose = requests.get(url)
-    data = respose.json()
-
-    if(respose.status_code != 200):
-        logging.error(f"Failed to fetch data from {url}. Status code: {respose.status_code}")
+    response = requests.get(url)
+    data = response.json()
+    
+    if response.status_code != 200:
+        logging.error("Erro na requisição")
         return []
     
     if not data:
-        logging.warning(f"No data found at {url}.")
+        logging.warn("Nenhum dado retornado")
         return []
-
+    
     output_path = 'data/weather_data.json'
-    output_dirr = Path(output_path).parent
-    output_dirr.mkdir(parents=True, exist_ok=True)
-
-    with open(output_path, 'w') as file:
-        json.dump(data, file, indent=4)
-
+    output_dir = Path(output_path).parent
+    output_dir.mkdir(parents=True, exist_ok=True)
+    
+    with open(output_path, 'w') as f:
+        json.dump(data, f, indent=4)
+    
+    logging.info(f"Arquivo salvo em {output_path}")  
     return data

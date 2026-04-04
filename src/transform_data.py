@@ -79,11 +79,13 @@ def rename_columns(df: pd.DataFrame, columns_names:dict[str, str]) -> pd.DataFra
     logging.info("✓ Colunas renomeadas")
     return df 
     
-def normalize_datetime_columns(df: pd.DataFrame, columns_names:list[str]) -> pd.DataFrame:
-    logging.info(f"\n→ Convertendo colunas para datetime: {columns_names}")
-    for name in columns_names:
-        df[name] = pd.to_datetime(df[name], unit='s', utc=True).dt.tz_convert('America/Sao_Paulo')
-    logging.info("✓ Colunas convertidas para datetime\n")    
+def normalize_datetime_columns(df, columns_to_process):
+    for name in columns_to_process:
+        # Verificação defensiva: só processa se a coluna existir no DF
+        if name in df.columns:
+            df[name] = pd.to_datetime(df[name], unit='s', utc=True).dt.tz_convert('America/Sao_Paulo')
+        else:
+            print(f"Aviso: Coluna '{name}' não encontrada para normalização.")
     return df
 
 def data_transformations():

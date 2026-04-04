@@ -17,3 +17,5 @@ plugins/
 config/
 
 uv.lock
+
+database-compose/
