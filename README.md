@@ -37,9 +37,9 @@ A orquestração e o agendamento de todo o fluxo são feitos pelo **Apache Airfl
 Crie um arquivo chamado `.env` na pasta `config/` contendo as seguintes credenciais:
 ```env
 API_KEY=sua_chave_api_do_openweather
-USERNAME_DB=weatherman
-PASSWORD=weather0cks
-DATABASE=weather_db
+USERNAME_DB=seu_usuario
+PASSWORD=sua_senha
+DATABASE=nome_do_banco
 ```
 
 ### 3. Subindo o Banco de Dados Destino
